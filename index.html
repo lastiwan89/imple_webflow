@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JLPT N3/N2 読解練習</title>
+    <style>
+      /* ─── Reset & Base ─── */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Segoe UI', 'Hiragino Sans', 'Meiryo', sans-serif;
+        background: #f5f3f0;
+        color: #2d2a24;
+        line-height: 1.8;
+        padding: 20px;
+      }
+
+      /* ─── Container ─── */
+      .container {
+        max-width: 860px;
+        margin: 0 auto;
+        background: #fffcf9;
+        border-radius: 28px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        padding: 40px 44px;
+        transition: 0.25s;
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          padding: 24px 18px;
+          border-radius: 18px;
+        }
+      }
+
+      /* ─── Header ─── */
+      .header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 32px;
+        border-bottom: 2px solid #ede8e2;
+        padding-bottom: 20px;
+      }
+
+      .header h1 {
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+        color: #1f1b16;
+      }
+
+      .header h1 small {
+        font-size: 15px;
+        font-weight: 400;
+        color: #8a7e72;
+        margin-left: 10px;
+      }
+
+      .level-tabs {
+        display: flex;
+        gap: 8px;
+        background: #f0ebe5;
+        padding: 4px;
+        border-radius: 40px;
+      }
+
+      .level-tabs button {
+        border: none;
+        background: transparent;
+        padding: 8px 22px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #5f5346;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .level-tabs button.active {
+        background: #ffffff;
+        color: #1f1b16;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      }
+
+      .level-tabs button:hover:not(.active) {
+        color: #2d2a24;
+      }
+
+      /* ─── Passage Selector ─── */
+      .passage-selector {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+      }
+
+      .passage-selector button {
+        border: 1.5px solid #ddd6ce;
+        background: transparent;
+        padding: 6px 18px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #5f5346;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .passage-selector button.active {
+        background: #2d2a24;
+        color: #fff;
+        border-color: #2d2a24;
+      }
+
+      .passage-selector button:hover:not(.active) {
+        border-color: #b0a498;
+        background: #f5f0ea;
+      }
+
+      /* ─── Content Card ─── */
+      .content-card {
+        background: #fcfaf8;
+        border-radius: 20px;
+        padding: 28px 32px;
+        margin-bottom: 28px;
+        border: 1px solid #ede8e2;
+      }
+
+      @media (max-width: 640px) {
+        .content-card {
+          padding: 18px 16px;
+        }
+      }
+
+      .content-card h2 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1f1b16;
+        margin-bottom: 6px;
+      }
+
+      .content-card .meta {
+        font-size: 13px;
+        color: #9a8e82;
+        margin-bottom: 18px;
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .content-card .meta span {
+        background: #f0ebe5;
+        padding: 2px 14px;
+        border-radius: 20px;
+      }
+
+      /* ─── Reading Passage ─── */
+      .passage-text {
+        font-size: 17px;
+        line-height: 2.1;
+        letter-spacing: 0.3px;
+        color: #2d2a24;
+        padding: 4px 0;
+      }
+
+      .passage-text p {
+        margin-bottom: 1.2em;
+      }
+
+      .passage-text .furigana {
+        font-size: 0.7em;
+        color: #8a7e72;
+        display: inline-block;
+        margin-right: 2px;
+      }
+
+      .passage-text ruby {
+        ruby-align: center;
+      }
+
+      /* ─── Vocabulary ─── */
+      .vocab-section {
+        margin-top: 24px;
+        border-top: 1.5px dashed #e5ddd5;
+        padding-top: 20px;
+      }
+
+      .vocab-section summary {
+        font-weight: 600;
+        font-size: 15px;
+        color: #3f362e;
+        cursor: pointer;
+        padding: 4px 0;
+        user-select: none;
+      }
+
+      .vocab-section summary:hover {
+        color: #1f1b16;
+      }
+
+      .vocab-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 8px 18px;
+        margin-top: 14px;
+      }
+
+      .vocab-item {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        font-size: 15px;
+        padding: 4px 0;
+        border-bottom: 1px solid #f0ebe5;
+      }
+
+      .vocab-item .jp {
+        font-weight: 600;
+        color: #1f1b16;
+      }
+
+      .vocab-item .reading {
+        color: #8a7e72;
+        font-size: 0.85em;
+      }
+
+      .vocab-item .meaning {
+        color: #5f5346;
+        font-size: 0.9em;
+        margin-left: auto;
+      }
+
+      /* ─── Questions ─── */
+      .questions {
+        margin-top: 24px;
+        border-top: 1.5px solid #ede8e2;
+        padding-top: 22px;
+      }
+
+      .questions h3 {
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 18px;
+        color: #1f1b16;
+      }
+
+      .question {
+        margin-bottom: 24px;
+        padding: 16px 20px;
+        background: #f8f5f1;
+        border-radius: 14px;
+        border-left: 4px solid #b0a498;
+      }
+
+      .question .q-text {
+        font-weight: 600;
+        font-size: 15px;
+        margin-bottom: 10px;
+        color: #2d2a24;
+      }
+
+      .question .q-text .q-num {
+        color: #8a7e72;
+        font-weight: 400;
+        margin-right: 6px;
+      }
+
+      .question .options {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding-left: 8px;
+      }
+
+      .question .options label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 8px;
+        transition: 0.1s;
+      }
+
+      .question .options label:hover {
+        background: #f0ebe5;
+      }
+
+      .question .options input[type='radio'] {
+        accent-color: #2d2a24;
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+      }
+
+      .question .options .option-label {
+        color: #2d2a24;
+      }
+
+      .q-feedback {
+        margin-top: 10px;
+        font-size: 14px;
+        padding: 8px 14px;
+        border-radius: 10px;
+        display: none;
+        font-weight: 500;
+      }
+
+      .q-feedback.correct {
+        display: block;
+        background: #e6f0e6;
+        color: #1f5a2e;
+      }
+
+      .q-feedback.wrong {
+        display: block;
+        background: #f5e8e6;
+        color: #8a3d33;
+      }
+
+      .q-feedback .explanation {
+        font-weight: 400;
+        margin-top: 4px;
+        color: #4d443a;
+        font-size: 0.95em;
+      }
+
+      /* ─── Buttons ─── */
+      .action-row {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+        align-items: center;
+      }
+
+      .btn {
+        border: none;
+        padding: 10px 28px;
+        border-radius: 40px;
+        font-size: 15px;
+        font-weight: 600;
+        background: #ede8e2;
+        color: #3f362e;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .btn-primary {
+        background: #2d2a24;
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: #1f1b16;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      }
+
+      .btn-secondary {
+        background: #ede8e2;
+      }
+
+      .btn-secondary:hover {
+        background: #e0d8cf;
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 1.5px solid #ddd6ce;
+      }
+
+      .btn-outline:hover {
+        border-color: #b0a498;
+        background: #f5f0ea;
+      }
+
+      .btn:disabled {
+        opacity: 0.5;
+        pointer-events: none;
+      }
+
+      /* ─── Score ─── */
+      .score-badge {
+        display: inline-block;
+        background: #f0ebe5;
+        padding: 6px 18px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #2d2a24;
+      }
+
+      .score-badge strong {
+        color: #1f1b16;
+      }
+
+      /* ─── Footer ─── */
+      .footer {
+        margin-top: 32px;
+        text-align: center;
+        font-size: 13px;
+        color: #b0a498;
+        border-top: 1px solid #ede8e2;
+        padding-top: 22px;
+      }
+
+      /* ─── Utilities ─── */
+      .hidden {
+        display: none !important;
+      }
+
+      .mt-8 {
+        margin-top: 8px;
+      }
+      .mb-4 {
+        margin-bottom: 4px;
+      }
+
+      /* scroll */
+      .passage-text::-webkit-scrollbar {
+        width: 4px;
+      }
+      .passage-text::-webkit-scrollbar-track {
+        background: #f5f0ea;
+      }
+      .passage-text::-webkit-scrollbar-thumb {
+        background: #ccc3b8;
+        border-radius: 8px;
+      }
+
+      /* print friendly */
+      @media print {
+        .level-tabs,
+        .passage-selector,
+        .action-row,
+        .vocab-section summary {
+          display: none !important;
+        }
+        .vocab-section {
+          border-top: 1px solid #ccc;
+        }
+        .vocab-grid {
+          display: block;
+        }
+        .vocab-item {
+          border-bottom: none;
+        }
+        .question .options input[type='radio'] {
+          display: none;
+        }
+        .q-feedback {
+          display: block !important;
+          background: transparent !important;
+          color: #1f1b16 !important;
+          padding-left: 0 !important;
+        }
+        .q-feedback .explanation {
+          color: #3f362e;
+        }
+        .container {
+          box-shadow: none;
+          padding: 20px;
+        }
+        .content-card {
+          border: 1px solid #ccc;
+          break-inside: avoid;
+        }
+      }
+
+      /* ─── Loading / empty state ─── */
+      .empty-state {
+        text-align: center;
+        padding: 40px 20px;
+        color: #8a7e72;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" id="app">
+      <!-- Header -->
+      <header class="header">
+        <h1>
+          📖 読解練習
+          <small>JLPT N3 / N2</small>
+        </h1>
+        <div class="level-tabs" role="tablist">
+          <button class="active" data-level="n3" role="tab">N3</button>
+          <button data-level="n2" role="tab">N2</button>
+        </div>
+      </header>
+
+      <!-- Passage selector -->
+      <div class="passage-selector" id="passageSelector" role="tablist">
+        <!-- dynamically rendered -->
+      </div>
+
+      <!-- Main content -->
+      <div id="contentArea">
+        <!-- rendered by JS -->
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        JLPT 読解練習 &bull; 全6読解 &bull; クリックで答えを確認
+      </div>
+    </div>
+
+    <script>
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      //  DATA — 6 passages (3 N3, 3 N2)
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+      const PASSAGES = [
+        {
+          id: 'n3-1',
+          level: 'n3',
+          title: '新しいカフェの案内',
+          meta: 'お知らせ・200字',
+          text: `<p>駅前のビル1階に、新しいカフェ「グリーン・テラス」がオープンしました。このカフェでは、地元の農家から仕入れた新鮮な野菜を使ったサンドイッチや、オーガニックコーヒーを楽しむことができます。</p>
+          <p>店内は木を多く使った温かい雰囲気で、大きな窓からは街の景色が見えます。また、無料のWi-Fiが使えるので、仕事や勉強にもおすすめです。</p>
+          <p>営業時間は午前8時から午後8時までで、火曜日が定休日です。オープン記念として、今月の土曜日と日曜日は全メニューが10％引きになります。ぜひお越しください。</p>`,
+
+          vocab: [
+            {
+              jp: '仕入れる',
+              reading: 'しいれる',
+              meaning: 'to procure / stock',
+            },
+            { jp: 'オーガニック', reading: 'おーがにっく', meaning: 'organic' },
+            { jp: '雰囲気', reading: 'ふんいき', meaning: 'atmosphere' },
+            {
+              jp: '定休日',
+              reading: 'ていきゅうび',
+              meaning: 'regular holiday',
+            },
+            { jp: '割引', reading: 'わりびき', meaning: 'discount' },
+          ],
+
+          questions: [
+            {
+              q: 'このカフェの特徴として正しいものはどれですか。',
+              options: [
+                '地元の野菜を使った料理が食べられる',
+                '毎日午後8時まで営業している',
+                '木を使った建物で、海の景色が見える',
+                'コーヒーはすべて無料である',
+              ],
+              correct: 0,
+              explanation:
+                '本文に「地元の農家から仕入れた新鮮な野菜を使ったサンドイッチ」とあります。',
+            },
+            {
+              q: 'このカフェのサービスについて、正しい説明はどれですか。',
+              options: [
+                '日曜日はすべてのメニューが10％引きになる',
+                'Wi-Fiが使えるので勉強に便利だ',
+                '火曜日は午前8時から開いている',
+                '今月の土日は全メニューが20％引きになる',
+              ],
+              correct: 1,
+              explanation:
+                '「無料のWi-Fiが使えるので、仕事や勉強にもおすすめです」とあります。',
+            },
+          ],
+        },
+        {
+          id: 'n3-2',
+          level: 'n3',
+          title: '図書館の利用案内',
+          meta: 'お知らせ・180字',
+          text: `<p>市立図書館では、利用者の皆さまにご協力をお願いしております。図書館内では、携帯電話の通話はご遠慮ください。マナーモードに設定の上、静かにお過ごしください。</p>
+          <p>また、本や雑誌は必ず元の場所に戻してください。貸し出しは1人10冊までで、期間は2週間です。延長は1回のみ可能で、図書館のウェブサイトまたはカウンターで手続きができます。</p>
+          <p>今月から、毎週月曜日の午前中は館内整理のため、開館が午後1時からになります。ご理解のほどよろしくお願いいたします。</p>`,
+
+          vocab: [
+            {
+              jp: 'ご遠慮',
+              reading: 'ごえんりょ',
+              meaning: 'refrain (polite)',
+            },
+            {
+              jp: 'マナーモード',
+              reading: 'まなーもーど',
+              meaning: 'silent mode',
+            },
+            {
+              jp: '貸し出し',
+              reading: 'かしだし',
+              meaning: 'lending / checkout',
+            },
+            { jp: '延長', reading: 'えんちょう', meaning: 'extension' },
+            {
+              jp: '館内整理',
+              reading: 'かんないせいり',
+              meaning: 'library maintenance',
+            },
+          ],
+
+          questions: [
+            {
+              q: '図書館のルールとして正しいものはどれですか。',
+              options: [
+                '携帯電話での通話は静かにすればよい',
+                '本は読んだ場所に戻さなければならない',
+                '1人15冊まで借りることができる',
+                '延長は何度でも可能だ',
+              ],
+              correct: 1,
+              explanation:
+                '「本や雑誌は必ず元の場所に戻してください」とあります。',
+            },
+            {
+              q: '今月の図書館の開館時間について、正しいのはどれですか。',
+              options: [
+                '毎日午前9時から開いている',
+                '月曜日は午後1時からの開館である',
+                '火曜日は休館日である',
+                '毎週月曜日は終日休館である',
+              ],
+              correct: 1,
+              explanation:
+                '「毎週月曜日の午前中は館内整理のため、開館が午後1時から」とあります。',
+            },
+          ],
+        },
+        {
+          id: 'n3-3',
+          level: 'n3',
+          title: 'アルバイト募集',
+          meta: '求人情報・220字',
+          text: `<p>ファミリーレストラン「ハッピーテーブル」では、ホールスタッフを募集しています。仕事内容は、お客様の案内、注文受け、配膳、会計補助などです。</p>
+          <p>応募資格は、高校生以上で、明るく接客が好きな方。未経験でも大歓迎です。シフトは週2日から相談可能で、1日4時間以上の勤務ができる方を求めています。</p>
+          <p>時給は経験に応じて950円から1,100円で、交通費は別途支給されます。ユニフォームは貸与されます。興味のある方は、店舗まで直接お問い合わせいただくか、メールでご連絡ください。</p>`,
+
+          vocab: [
+            {
+              jp: 'ホールスタッフ',
+              reading: 'ほーるすたっふ',
+              meaning: 'floor staff / waitstaff',
+            },
+            { jp: '配膳', reading: 'はいぜん', meaning: 'serving food' },
+            {
+              jp: '応募資格',
+              reading: 'おうぼしかく',
+              meaning: 'application requirements',
+            },
+            { jp: 'シフト', reading: 'しふと', meaning: 'work shift' },
+            {
+              jp: '貸与',
+              reading: 'たいよ',
+              meaning: 'loan / provide (uniform)',
+            },
+          ],
+
+          questions: [
+            {
+              q: 'このアルバイトの条件として正しいものはどれですか。',
+              options: [
+                '経験者しか応募できない',
+                '1日3時間以上の勤務が必要だ',
+                '制服は自分で用意しなければならない',
+                '週2日から勤務できる',
+              ],
+              correct: 3,
+              explanation: '「シフトは週2日から相談可能」とあります。',
+            },
+            {
+              q: 'この仕事の時給について正しい説明はどれですか。',
+              options: [
+                '全員1,100円で固定である',
+                '経験によって950円〜1,100円の範囲である',
+                '交通費は時給に含まれている',
+                '1,000円以上は保証されている',
+              ],
+              correct: 1,
+              explanation: '「時給は経験に応じて950円から1,100円」とあります。',
+            },
+          ],
+        },
+        {
+          id: 'n2-1',
+          level: 'n2',
+          title: '日本の職人文化',
+          meta: 'エッセイ・280字',
+          text: `<p>日本には古くから「職人」と呼ばれる人々が存在し、彼らの手仕事は世界中で高く評価されています。職人たちは、一つの技術を極めるために何十年もの歳月を費やし、その過程で培われた繊細な技術と美意識は、現代の工業製品にはない独自の価値を持っています。</p>
+          <p>特に、陶芸、漆器、鍛冶、和紙などの伝統工芸品は、その地域の気候や風土に根ざした材料を用いて作られており、一つひとつが異なる表情を持っています。こうした工芸品は、単に実用的な道具であるだけでなく、日本の美意識や精神性を伝えるものとしても注目されています。</p>
+          <p>しかし近年は、後継者不足や素材の入手難などの課題も顕在化しており、伝統技術の保存と継承が急務となっています。地域の取り組みや若い世代の参入が、今後の鍵を握ると言えるでしょう。</p>`,
+
+          vocab: [
+            {
+              jp: '職人',
+              reading: 'しょくにん',
+              meaning: 'craftsman / artisan',
+            },
+            {
+              jp: '極める',
+              reading: 'きわめる',
+              meaning: 'to master / perfect',
+            },
+            {
+              jp: '培う',
+              reading: 'つちかう',
+              meaning: 'to cultivate / develop',
+            },
+            { jp: '繊細', reading: 'せんさい', meaning: 'delicate / fine' },
+            {
+              jp: '陶芸',
+              reading: 'とうげい',
+              meaning: 'ceramic art / pottery',
+            },
+            { jp: '漆器', reading: 'しっき', meaning: 'lacquerware' },
+            { jp: '鍛冶', reading: 'かじ', meaning: 'blacksmithing' },
+            { jp: '後継者', reading: 'こうけいしゃ', meaning: 'successor' },
+            { jp: '顕在化', reading: 'けんざいか', meaning: 'become apparent' },
+            { jp: '急務', reading: 'きゅうむ', meaning: 'urgent task' },
+          ],
+
+          questions: [
+            {
+              q: '日本の職人文化について、筆者が最も伝えたいことは何ですか。',
+              options: [
+                '職人の技術は工業製品よりも優れている',
+                '伝統工芸品は実用性よりも芸術性が重視される',
+                '現代では職人技術の継承が課題になっている',
+                '若い世代は伝統工芸に関心がない',
+              ],
+              correct: 2,
+              explanation:
+                '「後継者不足や素材の入手難などの課題も顕在化しており、伝統技術の保存と継承が急務」と述べています。',
+            },
+            {
+              q: '伝統工芸品の特徴として、本文で述べられているものはどれですか。',
+              options: [
+                'すべて同じ形や色をしている',
+                '地域の材料と気候に影響を受けている',
+                '主に機械で大量生産されている',
+                '海外では評価されていない',
+              ],
+              correct: 1,
+              explanation:
+                '「その地域の気候や風土に根ざした材料を用いて作られており、一つひとつが異なる表情」とあります。',
+            },
+          ],
+        },
+        {
+          id: 'n2-2',
+          level: 'n2',
+          title: 'リモートワークの現状',
+          meta: 'コラム・300字',
+          text: `<p>新型コロナウイルスの感染拡大をきっかけに、多くの企業でリモートワークが急速に普及しました。当初は一時的な措置と見られていましたが、現在では新しい働き方として定着しつつあります。</p>
+          <p>リモートワークのメリットとしては、通勤時間の削減や、自分のペースで仕事ができること、また、場所を選ばないため、育児や介護と両立しやすくなった点が挙げられます。一方で、コミュニケーション不足や、仕事とプライベートの境界があいまいになるといった課題も指摘されています。</p>
+          <p>企業側も、これらの課題に対応するため、オンライン会議ツールの活用や、フレックスタイム制の導入、さらに、社員同士の交流を促すオンラインイベントなど、さまざまな取り組みを進めています。今後の働き方は、テクノロジーの進化とともに、より多様化していくことが予想されます。</p>`,
+
+          vocab: [
+            { jp: '拡大', reading: 'かくだい', meaning: 'expansion / spread' },
+            { jp: '普及', reading: 'ふきゅう', meaning: 'diffusion / spread' },
+            { jp: '措置', reading: 'そち', meaning: 'measure / step' },
+            {
+              jp: '定着',
+              reading: 'ていちゃく',
+              meaning: 'take root / establish',
+            },
+            { jp: '削減', reading: 'さくげん', meaning: 'reduction' },
+            {
+              jp: '両立',
+              reading: 'りょうりつ',
+              meaning: 'compatibility / balance',
+            },
+            {
+              jp: 'あいまい',
+              reading: 'あいまい',
+              meaning: 'vague / ambiguous',
+            },
+            {
+              jp: 'フレックスタイム',
+              reading: 'ふれっくすたいむ',
+              meaning: 'flextime',
+            },
+            { jp: '多様化', reading: 'たようか', meaning: 'diversification' },
+          ],
+
+          questions: [
+            {
+              q: 'リモートワークの課題として本文で挙げられているものはどれですか。',
+              options: [
+                '通勤時間が増える',
+                '仕事とプライベートの区別がつきにくい',
+                '育児や介護との両立が難しい',
+                'オンライン会議のツールが使いにくい',
+              ],
+              correct: 1,
+              explanation:
+                '「仕事とプライベートの境界があいまいになるといった課題」とあります。',
+            },
+            {
+              q: '企業が取り組んでいる対策として、本文に含まれていないものはどれですか。',
+              options: [
+                'オンライン会議ツールの活用',
+                'フレックスタイム制の導入',
+                '社員の給与を引き上げる',
+                '社員同士の交流イベントの実施',
+              ],
+              correct: 2,
+              explanation:
+                '「給与引き上げ」は本文にありません。その他の3つはすべて言及されています。',
+            },
+          ],
+        },
+        {
+          id: 'n2-3',
+          level: 'n2',
+          title: '都市と自然の共生',
+          meta: '論説文・320字',
+          text: `<p>近年、都市部でも自然環境を重視する動きが広がっています。屋上緑化や壁面緑化、ビオトープの設置など、都市の中に自然を取り入れる試みが数多く行われています。これらの取り組みは、ヒートアイランド現象の緩和や、生物多様性の保全に寄与するだけでなく、住民の心身の健康にも良い影響を与えることが分かってきました。</p>
+          <p>しかし、都市開発と自然保護はしばしば対立する関係にあります。経済的な利益を優先する開発計画は、貴重な緑地や生態系を損なう危険性があります。そこで重要になるのが、持続可能な都市計画の視点です。例えば、既存の自然を活かしながら開発を行う「エコロジカル・ネットワーク」の考え方は、都市と自然が共存するための有効な手段として注目されています。</p>
+          <p>私たち一人ひとりが、身近な自然に関心を持ち、その価値を再認識することが、未来の都市環境をより良いものにする第一歩ではないでしょうか。</p>`,
+
+          vocab: [
+            {
+              jp: '屋上緑化',
+              reading: 'おくじょうりょっか',
+              meaning: 'rooftop greening',
+            },
+            {
+              jp: '壁面緑化',
+              reading: 'へきめんりょっか',
+              meaning: 'wall greening',
+            },
+            { jp: 'ビオトープ', reading: 'びおとーぷ', meaning: 'biotope' },
+            {
+              jp: 'ヒートアイランド',
+              reading: 'ひーとあいらんど',
+              meaning: 'heat island',
+            },
+            { jp: '緩和', reading: 'かんわ', meaning: 'mitigation / relief' },
+            {
+              jp: '生物多様性',
+              reading: 'せいぶつたようせい',
+              meaning: 'biodiversity',
+            },
+            { jp: '保全', reading: 'ほぜん', meaning: 'conservation' },
+            {
+              jp: '損なう',
+              reading: 'そこなう',
+              meaning: 'to damage / impair',
+            },
+            { jp: '持続可能', reading: 'じぞくかのう', meaning: 'sustainable' },
+            {
+              jp: 'エコロジカル',
+              reading: 'えころじかる',
+              meaning: 'ecological',
+            },
+          ],
+
+          questions: [
+            {
+              q: '都市における自然への取り組みについて、本文の内容と合っているものはどれですか。',
+              options: [
+                '自然を取り入れる試みは、住民の健康に悪影響を与える',
+                '屋上緑化はヒートアイランド現象を悪化させる',
+                '都市の自然化は生物多様性の保全にも役立つ',
+                '経済発展と自然保護は常に両立可能である',
+              ],
+              correct: 2,
+              explanation:
+                '「生物多様性の保全に寄与する」と明確に述べられています。',
+            },
+            {
+              q: '筆者がこの文章で最も強調したいことは何ですか。',
+              options: [
+                '都市開発は自然よりも優先されるべきだ',
+                '持続可能な視点で都市と自然の共生を考えるべきだ',
+                'エコロジカル・ネットワークは実現が難しい',
+                '自然保護は専門家だけが取り組むべきだ',
+              ],
+              correct: 1,
+              explanation:
+                '「持続可能な都市計画の視点」や「都市と自然が共存するための有効な手段」など、共生の重要性を強調しています。',
+            },
+          ],
+        },
+      ]
+
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      //  APP STATE
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+      let currentLevel = 'n3'
+      let currentPassageId = 'n3-1'
+
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      //  DOM REFS
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+      const passageSelector = document.getElementById('passageSelector')
+      const contentArea = document.getElementById('contentArea')
+      const levelTabs = document.querySelectorAll('.level-tabs button')
+
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      //  HELPERS
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+      function getPassagesByLevel(level) {
+        return PASSAGES.filter((p) => p.level === level)
+      }
+
+      function getPassage(id) {
+        return PASSAGES.find((p) => p.id === id)
+      }
+
+      function getFirstPassageId(level) {
+        const list = getPassagesByLevel(level)
+        return list.length ? list[0].id : null
+      }
+
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      //  RENDER: passage tabs
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+      function renderPassageTabs(level) {
+        const list = getPassagesByLevel(level)
+        if (!list.length) {
+          passageSelector.innerHTML = `<span style="color:#8a7e72;font-size:14px;">準備中の読解です</span>`
+          return
+        }
+
+        // if current id not in list, reset
+        if (!list.some((p) => p.id === currentPassageId)) {
+          currentPassageId = list[0].id
+        }
+
+        let html = ''
+        list.forEach((p) => {
+          const active = p.id === currentPassageId ? 'active' : ''
+          html += `<button class="${active}" data-id="${p.id}" role="tab">${p.title}</button>`
+        })
+        passageSelector.innerHTML = html
+
+        // attach click
+        passageSelector.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id
+            if (id && id !== currentPassageId) {
+              currentPassageId = id
+              renderAll()
+            }
+          })
+        })
+      }
+
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      //  RENDER: main content
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+      function renderContent() {
+        const passage = getPassage(currentPassageId)
+        if (!passage) {
+          contentArea.innerHTML = `<div class="empty-state">読解が見つかりません。</div>`
+          return
+        }
+
+        // build vocab
+        let vocabHTML = ''
+        if (passage.vocab && passage.vocab.length) {
+          let items = ''
+          passage.vocab.forEach((v) => {
+            items += `
+                <div class="vocab-item">
+                  <span class="jp">${v.jp}</span>
+                  <span class="reading">${v.reading}</span>
+                  <span class="meaning">${v.meaning}</span>
+                </div>`
+          })
+          vocabHTML = `
+              <details class="vocab-section">
+                <summary>📚 単語・表現 (${passage.vocab.length})</summary>
+                <div class="vocab-grid">${items}</div>
+              </details>`
+        }
+
+        // build questions
+        let qHTML = ''
+        if (passage.questions && passage.questions.length) {
+          let qItems = ''
+          passage.questions.forEach((q, idx) => {
+            const optHTML = q.options
+              .map(
+                (opt, oi) => `
+                  <label>
+                    <input type="radio" name="q${idx}" value="${oi}" />
+                    <span class="option-label">${opt}</span>
+                  </label>`,
+              )
+              .join('')
+
+            qItems += `
+                <div class="question" data-q="${idx}">
+                  <div class="q-text"><span class="q-num">問${idx + 1}.</span> ${q.q}</div>
+                  <div class="options">${optHTML}</div>
+                  <div class="q-feedback" data-feedback="${idx}">
+                    <span class="result-text"></span>
+                    <div class="explanation">${q.explanation}</div>
+                  </div>
+                </div>`
+          })
+
+          qHTML = `
+              <div class="questions">
+                <h3>📝 読解問題</h3>
+                ${qItems}
+                <div class="action-row">
+                  <button class="btn btn-primary" id="checkAnswersBtn">✅ 答えを確認</button>
+                  <button class="btn btn-secondary" id="clearAnswersBtn">🔄 リセット</button>
+                  <span class="score-badge" id="scoreDisplay">正解: <strong id="scoreNum">0</strong> / <span id="totalQ">0</span></span>
+                </div>
+              </div>`
+        }
+
+        const html = `
+            <div class="content-card">
+              <h2>${passage.title}</h2>
+              <div class="meta">
+                <span>${passage.meta}</span>
+                <span>レベル ${passage.level.toUpperCase()}</span>
+              </div>
+              <div class="passage-text">${passage.text}</div>
+              ${vocabHTML}
+              ${qHTML}
+            </div>
+          `
+
+        contentArea.innerHTML = html
+
+        // ── attach question events ──
+        const checkBtn = document.getElementById('checkAnswersBtn')
+        const clearBtn = document.getElementById('clearAnswersBtn')
+        const scoreNum = document.getElementById('scoreNum')
+        const totalSpan = document.getElementById('totalQ')
+
+        if (checkBtn && clearBtn && scoreNum && totalSpan) {
+          const qCount = passage.questions.length
+          totalSpan.textContent = qCount
+
+          // check answers
+          checkBtn.addEventListener('click', () => {
+            let correctCount = 0
+            passage.questions.forEach((q, idx) => {
+              const container = document.querySelector(
+                `.question[data-q="${idx}"]`,
+              )
+              const selected = container.querySelector(
+                'input[type="radio"]:checked',
+              )
+              const feedback = container.querySelector('.q-feedback')
+              const resultText = feedback.querySelector('.result-text')
+
+              if (selected) {
+                const val = parseInt(selected.value)
+                if (val === q.correct) {
+                  correctCount++
+                  feedback.className = 'q-feedback correct'
+                  resultText.textContent = '✅ 正解！'
+                } else {
+                  feedback.className = 'q-feedback wrong'
+                  resultText.textContent = '❌ 不正解'
+                }
+                feedback.style.display = 'block'
+              } else {
+                // not answered
+                feedback.className = 'q-feedback wrong'
+                resultText.textContent = '⚠️ 選択してください'
+                feedback.style.display = 'block'
+              }
+            })
+            scoreNum.textContent = correctCount
+          })
+
+          // clear answers
+          clearBtn.addEventListener('click', () => {
+            document
+              .querySelectorAll('.question input[type="radio"]')
+              .forEach((inp) => {
+                inp.checked = false
+              })
+            document.querySelectorAll('.q-feedback').forEach((el) => {
+              el.style.display = 'none'
+              el.className = 'q-feedback'
+            })
+            scoreNum.textContent = '0'
+          })
+
+          // auto-score on radio change (optional)
+          document
+            .querySelectorAll('.question input[type="radio"]')
+            .forEach((inp) => {
+              inp.addEventListener('change', () => {
+                // just reset feedback for that question
+                const container = inp.closest('.question')
+                const fb = container.querySelector('.q-feedback')
+                if (fb) {
+                  fb.style.display = 'none'
+                  fb.className = 'q-feedback'
+                }
+                // also update score display to reflect cleared
+                const checked = document.querySelectorAll(
+                  '.question input[type="radio"]:checked',
+                )
+                let answered = 0
+                checked.forEach((c) => {
+                  const qCont = c.closest('.question')
+                  const idx = parseInt(qCont.dataset.q)
+                  const qData = passage.questions[idx]
+                  if (parseInt(c.value) === qData.correct) answered++
+                })
+                document.getElementById('scoreNum').textContent = answered
+              })
+            })
+        }
+      }
+
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      //  RENDER ALL
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+      function renderAll() {
+        renderPassageTabs(currentLevel)
+        renderContent()
+
+        // sync level tabs
+        levelTabs.forEach((btn) => {
+          const lvl = btn.dataset.level
+          btn.classList.toggle('active', lvl === currentLevel)
+        })
+      }
+
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      //  LEVEL SWITCH
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+      levelTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const level = btn.dataset.level
+          if (level === currentLevel) return
+          currentLevel = level
+          const firstId = getFirstPassageId(level)
+          if (firstId) currentPassageId = firstId
+          renderAll()
+        })
+      })
+
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      //  INIT
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+      // ensure first passage
+      const firstId = getFirstPassageId(currentLevel)
+      if (firstId) currentPassageId = firstId
+      renderAll()
+    </script>
+  </body>
+</html>
